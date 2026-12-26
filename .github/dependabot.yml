@@ -4,7 +4,7 @@ updates:
   - package-ecosystem: "gradle"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "monthly"
       time: "12:00"
       timezone: "Europe/Berlin"
     assignees:
@@ -14,11 +14,20 @@ updates:
     commit-message:
       prefix: "gradle"
       include: "scope"
+    open-pull-requests-limit: 1
+    groups:
+      gradle:
+        patterns:
+          - "*"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "monthly"
       time: "12:00"
       timezone: "Europe/Berlin"
     assignees:
@@ -28,3 +37,8 @@ updates:
     commit-message:
       prefix: "github-actions"
       include: "scope"
+    open-pull-requests-limit: 1
+    groups:
+      github-actions:
+        patterns:
+          - "*"
